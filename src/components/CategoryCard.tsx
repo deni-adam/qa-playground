@@ -15,24 +15,29 @@ type CategoryCardProps = {
 type CategoryStyle = {
   icon: IconType
   bg: string
+  iconColor: string
 }
 
 const categoryStyles: Record<CategorySlug, CategoryStyle> = {
   'personal-growth': {
     icon: IoLeafOutline,
     bg: 'pastel.mint',
+    iconColor: 'pastel.mintDark',
   },
   mindfulness: {
     icon: IoFlowerOutline,
     bg: 'pastel.lavender',
+    iconColor: 'pastel.lavenderDark',
   },
   productivity: {
     icon: IoTimeOutline,
-    bg: 'brand.50',
+    bg: 'pastel.blue',
+    iconColor: 'brand.secondary',
   },
   relationships: {
     icon: IoHeartOutline,
     bg: 'pastel.peach',
+    iconColor: 'pastel.peachDark',
   },
 }
 
@@ -40,12 +45,22 @@ export default function CategoryCard({ category }: CategoryCardProps) {
   const style = categoryStyles[category.slug]
 
   return (
-    <Box bg={style.bg} borderRadius="xl" p={6} textAlign="center">
+    <Box
+      bg={style.bg}
+      borderRadius="xl"
+      p={6}
+      minH="140px"
+      height="100%"
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      textAlign="center"
+    >
       <VStack gap={3}>
         <Icon
           as={style.icon}
-          boxSize="32px"
-          color="brand.primary"
+          boxSize="36px"
+          color={style.iconColor}
           aria-hidden="true"
         />
 

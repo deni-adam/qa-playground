@@ -1,8 +1,5 @@
 export type CategorySlug =
-  | 'personal-growth'
-  | 'mindfulness'
-  | 'productivity'
-  | 'relationships'
+  'personal-growth' | 'mindfulness' | 'productivity' | 'relationships'
 
 export type Category = {
   id: string
