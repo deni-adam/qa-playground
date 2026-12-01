@@ -20,6 +20,10 @@ const config = defineConfig({
           lavender: { value: '#DCD7F5' },
           mint: { value: '#DDEFE9' },
           peach: { value: '#F8E7DA' },
+          lavenderDark: { value: '#67569D' },
+          mintDark: { value: '#39765E' },
+          peachDark: { value: '#A36543' },
+          blue: { value: '#D6E4F8' },
         },
 
         neutral: {
