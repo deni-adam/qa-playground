@@ -210,3 +210,62 @@ Files prefixed with `demo` can be safely deleted. They are there to provide a st
 You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
 
 For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+
+## Local Database Setup
+
+Bookly uses PostgreSQL 17 running in Docker for local development.
+
+### Prerequisites
+
+- Docker Desktop
+- Docker Compose
+
+### Configuration
+
+Create a `.env` file in the project root based on `.env.example`.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure the local database credentials in `.env`. This file must not be committed to version control.
+
+### Start the database
+
+```bash
+docker compose up -d
+```
+
+### Check database status
+
+```bash
+docker compose ps
+```
+
+The database container should report a `healthy` status.
+
+### Connect to the database
+
+Using the default database name and username:
+
+```bash
+docker compose exec db psql -U bookly_user -d bookly
+```
+
+The database is accessible locally at `127.0.0.1:5432`.
+
+### Stop the database
+
+```bash
+docker compose stop
+```
+
+### Remove the container
+
+```bash
+docker compose down
+```
+
+Database data is persisted using a Docker named volume and survives container removal and recreation.
+
+**Warning:** Running `docker compose down -v` permanently removes the database volume and its stored data.
