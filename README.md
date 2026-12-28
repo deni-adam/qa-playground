@@ -269,3 +269,29 @@ docker compose down
 Database data is persisted using a Docker named volume and survives container removal and recreation.
 
 **Warning:** Running `docker compose down -v` permanently removes the database volume and its stored data.
+
+### Database ORM and migrations
+
+Bookly uses Drizzle ORM with the node-postgres driver to communicate with PostgreSQL. Drizzle Kit is used to manage database schema migrations.
+
+The database connection is configured through the `DATABASE_URL` environment variable in the `.env` file. Make sure the credentials match your local PostgreSQL configuration.
+
+**Database commands**
+
+| Command | Description |
+|---|---|
+| `npm run db:check` | Verify the database connection. |
+| `npm run db:generate` | Generate SQL migrations from schema changes. |
+| `npm run db:migrate` | Apply pending migrations to the configured database. |
+
+Start the local PostgreSQL container before running commands that require a database connection.
+
+**Project structure**
+
+- `src/db/index.ts` – shared server-side database connection.
+- `src/db/schema/` – database schema definitions.
+- `drizzle.config.ts` – Drizzle Kit configuration.
+- `drizzle/` – generated SQL migrations and metadata.
+- `scripts/check-db.ts` – database connectivity check.
+
+Generated migrations and their metadata must be committed to version control. Database credentials must never be committed or exposed to the client.
