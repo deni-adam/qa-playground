@@ -9,6 +9,7 @@ if (!databaseUrl) {
 
 export const pool = new Pool({
   connectionString: databaseUrl,
+  connectionTimeoutMillis: 5000,
 })
 
 export const db = drizzle(pool)
