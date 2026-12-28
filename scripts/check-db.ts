@@ -1,9 +1,10 @@
 import 'dotenv/config'
-import { pool } from '../src/db'
+import { sql } from 'drizzle-orm'
+import { db, pool } from '../src/db'
 
 async function checkDatabase() {
   try {
-    const { rows } = await pool.query(`
+    const { rows } = await db.execute(sql`
       SELECT
         current_database() AS database,
         current_user AS username
