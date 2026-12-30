@@ -292,7 +292,7 @@ Start the local PostgreSQL container before running commands that require a data
 To initialize the local database, run:
 
 ```bash
-docker compose up -d
+docker compose up -d --wait
 npm run db:migrate
 npm run db:seed
 ```
