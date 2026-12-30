@@ -270,7 +270,7 @@ Database data is persisted using a Docker named volume and survives container re
 
 **Warning:** Running `docker compose down -v` permanently removes the database volume and its stored data.
 
-### Database ORM and migrations
+### Database ORM, migrations and seeding
 
 Bookly uses Drizzle ORM with the node-postgres driver to communicate with PostgreSQL. Drizzle Kit is used to manage database schema migrations.
 
@@ -283,8 +283,25 @@ The database connection is configured through the `DATABASE_URL` environment var
 | `npm run db:check` | Verify the database connection. |
 | `npm run db:generate` | Generate SQL migrations from schema changes. |
 | `npm run db:migrate` | Apply pending migrations to the configured database. |
+| `npm run db:seed` | Populate the database with initial catalog data. |
 
 Start the local PostgreSQL container before running commands that require a database connection.
+
+**Database initialization**
+
+To initialize the local database, run:
+
+```bash
+docker compose up -d
+npm run db:migrate
+npm run db:seed
+```
+
+The seed script populates the database with initial books, authors, categories, and their relationships.
+
+Seeding is transactional and idempotent. Repeated execution does not create duplicate seed records. Existing records are not overwritten or deleted.
+
+For details about the database schema and relationships, see [Database Design](docs/database-design.md).
 
 **Project structure**
 
@@ -293,5 +310,7 @@ Start the local PostgreSQL container before running commands that require a data
 - `drizzle.config.ts` – Drizzle Kit configuration.
 - `drizzle/` – generated SQL migrations and metadata.
 - `scripts/check-db.ts` – database connectivity check.
+- `scripts/seed-db.ts` – database seeding logic.
+- `scripts/seed-data/` – initial catalog data.
 
 Generated migrations and their metadata must be committed to version control. Database credentials must never be committed or exposed to the client.
