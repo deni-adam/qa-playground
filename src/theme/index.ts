@@ -71,6 +71,7 @@ const config = defineConfig({
         text: {
           primary: { value: '{colors.navy.900}' },
           secondary: { value: '{colors.navy.600}' },
+          onBrand: { value: '{colors.neutral.0}' },
         },
         background: {
           page: { value: '{colors.neutral.50}' },
@@ -83,6 +84,9 @@ const config = defineConfig({
         },
         focus: {
           ring: { value: '{colors.brand.500}' },
+        },
+        action: {
+          primaryHover: { value: '{colors.brand.950}' },
         },
       },
     },
